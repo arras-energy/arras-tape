@@ -1,0 +1,1162 @@
+{
+ "source": {
+  "repository": "https://github.com/arras-energy/gridlabd",
+  "commit": "076e78a6c16b2fbe472a31854f87bfee6deae5a9",
+  "files": [
+   "module/tape/tape.cpp",
+   "module/tape/histogram.cpp",
+   "module/tape/group_recorder.cpp",
+   "module/tape/violation_recorder.cpp",
+   "module/tape/metrics_collector.cpp",
+   "module/tape/metrics_collector_writer.cpp",
+   "module/tape/multiplayer.cpp"
+  ]
+ },
+ "classes": {
+  "player": {
+   "passconfig": [
+    "PRETOPDOWN"
+   ],
+   "trl": 9,
+   "properties": [
+    {
+     "name": "property",
+     "type": "char256",
+     "unit": null,
+     "flags": [
+      "REQUIRED"
+     ],
+     "keywords": {},
+     "default": null,
+     "description": "property to play values into"
+    },
+    {
+     "name": "file",
+     "type": "char1024",
+     "unit": null,
+     "flags": [
+      "REQUIRED"
+     ],
+     "keywords": {},
+     "default": null,
+     "description": "file from which to read values"
+    },
+    {
+     "name": "filetype",
+     "type": "char8",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "mode",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "loop",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "0",
+     "description": "number of time to loop the player"
+    }
+   ]
+  },
+  "shaper": {
+   "passconfig": [
+    "PRETOPDOWN"
+   ],
+   "trl": 8,
+   "properties": [
+    {
+     "name": "file",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "filetype",
+     "type": "char8",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "mode",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "group",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "property",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "magnitude",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "events",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    }
+   ]
+  },
+  "recorder": {
+   "passconfig": [
+    "POSTTOPDOWN",
+    "OBSERVER"
+   ],
+   "trl": 9,
+   "properties": [
+    {
+     "name": "trigger",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "",
+     "description": "condition to trigger recorder"
+    },
+    {
+     "name": "file",
+     "type": "char1024",
+     "unit": null,
+     "flags": [
+      "REQUIRED"
+     ],
+     "keywords": {},
+     "default": null,
+     "description": "file in which to record data"
+    },
+    {
+     "name": "filetype",
+     "type": "char8",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "file type to use when storing data"
+    },
+    {
+     "name": "mode",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "file",
+     "description": "recorder operating mode"
+    },
+    {
+     "name": "multifile",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "limit",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "0",
+     "description": "limit on number of rows to record (0=none)"
+    },
+    {
+     "name": "plotcommands",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "xdata",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "columns",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "flush",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "-1",
+     "description": "row flush mode (-1=when full, 0=every row, >0=interval in seconds)"
+    },
+    {
+     "name": "format",
+     "type": "bool",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "0",
+     "description": null
+    },
+    {
+     "name": "interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": "-1 s",
+     "description": "sampling interval"
+    },
+    {
+     "name": "strftime_format",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "date/time format"
+    },
+    {
+     "name": "property",
+     "type": "method",
+     "unit": null,
+     "flags": [
+      "REQUIRED"
+     ],
+     "keywords": {},
+     "default": null,
+     "description": "list of properties to sample"
+    },
+    {
+     "name": "output",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "SCREEN": 0,
+      "EPS": 1,
+      "GIF": 2,
+      "JPG": 3,
+      "PDF": 4,
+      "PNG": 5,
+      "SVG": 6
+     },
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "header_units",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "DEFAULT": 0,
+      "ALL": 1,
+      "NONE": 2
+     },
+     "default": "DEFAULT",
+     "description": "header option for output of units"
+    },
+    {
+     "name": "line_units",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "DEFAULT": 0,
+      "ALL": 1,
+      "NONE": 2
+     },
+     "default": "DEFAULT",
+     "description": "inline option for output of units"
+    }
+   ]
+  },
+  "multi_recorder": {
+   "passconfig": [
+    "POSTTOPDOWN",
+    "OBSERVER"
+   ],
+   "trl": 8,
+   "properties": [
+    {
+     "name": "interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": "-1 s",
+     "description": "sampling interval"
+    },
+    {
+     "name": "property",
+     "type": "method",
+     "unit": null,
+     "flags": [
+      "REQUIRED"
+     ],
+     "keywords": {},
+     "default": null,
+     "description": "list of properties to sample"
+    },
+    {
+     "name": "trigger",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "",
+     "description": "condition to trigger recorder"
+    },
+    {
+     "name": "file",
+     "type": "char1024",
+     "unit": null,
+     "flags": [
+      "REQUIRED"
+     ],
+     "keywords": {},
+     "default": null,
+     "description": "file in which to record data"
+    },
+    {
+     "name": "filetype",
+     "type": "char8",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "file type to use when storing data"
+    },
+    {
+     "name": "mode",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "file",
+     "description": "recorder operating mode"
+    },
+    {
+     "name": "multifile",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "limit",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "0",
+     "description": "limit on number of rows to record (0=none)"
+    },
+    {
+     "name": "plotcommands",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "xdata",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "columns",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "format",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "0",
+     "description": null
+    },
+    {
+     "name": "output",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "SCREEN": 0,
+      "EPS": 1,
+      "GIF": 2,
+      "JPG": 3,
+      "PDF": 4,
+      "PNG": 5,
+      "SVG": 6
+     },
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "header_units",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "DEFAULT": 0,
+      "ALL": 1,
+      "NONE": 2
+     },
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "line_units",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "DEFAULT": 0,
+      "ALL": 1,
+      "NONE": 2
+     },
+     "default": null,
+     "description": null
+    }
+   ]
+  },
+  "collector": {
+   "passconfig": [
+    "POSTTOPDOWN",
+    "OBSERVER"
+   ],
+   "trl": 9,
+   "properties": [
+    {
+     "name": "trigger",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "file",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "limit",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "group",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "flush",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "property",
+     "type": "method",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    }
+   ]
+  },
+  "histogram": {
+   "passconfig": [
+    "PRETOPDOWN"
+   ],
+   "trl": 7,
+   "properties": [
+    {
+     "name": "filename",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the name of the file to write"
+    },
+    {
+     "name": "filetype",
+     "type": "char8",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the format to output a histogram in"
+    },
+    {
+     "name": "mode",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the mode of file output"
+    },
+    {
+     "name": "group",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the GridLAB-D group expression to use for this histogram"
+    },
+    {
+     "name": "bins",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the specific bin values to use"
+    },
+    {
+     "name": "property",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the property to sample"
+    },
+    {
+     "name": "min",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the minimum value of the auto-sized bins to use"
+    },
+    {
+     "name": "max",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the maximum value of the auto-sized bins to use"
+    },
+    {
+     "name": "samplerate",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the rate at which samples are read"
+    },
+    {
+     "name": "countrate",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the reate at which bins are counted and written"
+    },
+    {
+     "name": "bin_count",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the number of auto-sized bins to use"
+    },
+    {
+     "name": "limit",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the number of samples to write"
+    }
+   ]
+  },
+  "group_recorder": {
+   "passconfig": [
+    "POSTTOPDOWN"
+   ],
+   "trl": 0,
+   "properties": [
+    {
+     "name": "file",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "output file name"
+    },
+    {
+     "name": "group",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "group definition string"
+    },
+    {
+     "name": "interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "recordering interval (0 'every iteration', -1 'on change')"
+    },
+    {
+     "name": "flush_interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "file flush interval (0 never, negative on samples)"
+    },
+    {
+     "name": "strict",
+     "type": "bool",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "causes the group_recorder to stop the simulation should there be a problem opening or writing with the group_recorder"
+    },
+    {
+     "name": "print_units",
+     "type": "bool",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "flag to append units to each written value, if applicable"
+    },
+    {
+     "name": "property",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "property to record"
+    },
+    {
+     "name": "limit",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the maximum number of lines to write to the file"
+    },
+    {
+     "name": "format",
+     "type": "bool",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "determines whether output timestamp is formatted to be formatted as human-readable (default) or epoch"
+    },
+    {
+     "name": "complex_part",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "NONE": 0,
+      "REAL": 1,
+      "IMAG": 2,
+      "MAG": 3,
+      "ANG_DEG": 4,
+      "ANG_RAD": 5
+     },
+     "default": null,
+     "description": "the complex part to record if complex properties are gathered"
+    }
+   ]
+  },
+  "violation_recorder": {
+   "passconfig": [
+    "POSTTOPDOWN"
+   ],
+   "trl": 0,
+   "properties": [
+    {
+     "name": "file",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "output file name"
+    },
+    {
+     "name": "summary",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "summary output file name"
+    },
+    {
+     "name": "virtual_substation",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "name of the substation node to monitor for reverse flow violation"
+    },
+    {
+     "name": "interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "recording interval (0 'every iteration', -1 'on change')"
+    },
+    {
+     "name": "flush_interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "file flush interval (0 never, negative on samples)"
+    },
+    {
+     "name": "strict",
+     "type": "bool",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "causes the violation_recorder to stop the simulation should there be a problem opening or writing with the violation_recorder"
+    },
+    {
+     "name": "echo",
+     "type": "bool",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "causes the violation_recorder to echo messages to the screen"
+    },
+    {
+     "name": "limit",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the maximum number of lines to write to the file"
+    },
+    {
+     "name": "violation_delay",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the number of seconds to skip before recording violations"
+    },
+    {
+     "name": "xfrmr_thermal_limit_upper",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "xfrmr_thermal_limit_upper"
+    },
+    {
+     "name": "xfrmr_thermal_limit_lower",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "xfrmr_thermal_limit_lower"
+    },
+    {
+     "name": "line_thermal_limit_upper",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "line_thermal_limit_upper"
+    },
+    {
+     "name": "line_thermal_limit_lower",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "line_thermal_limit_lower"
+    },
+    {
+     "name": "node_instantaneous_voltage_limit_upper",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "node_instantaneous_voltage_limit_upper"
+    },
+    {
+     "name": "node_instantaneous_voltage_limit_lower",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "node_instantaneous_voltage_limit_lower"
+    },
+    {
+     "name": "node_continuous_voltage_limit_upper",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "node_continuous_voltage_limit_upper"
+    },
+    {
+     "name": "node_continuous_voltage_limit_lower",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "node_continuous_voltage_limit_lower"
+    },
+    {
+     "name": "node_continuous_voltage_interval",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "node_continuous_voltage_interval"
+    },
+    {
+     "name": "secondary_dist_voltage_rise_upper_limit",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "secondary_dist_voltage_rise_upper_limit"
+    },
+    {
+     "name": "secondary_dist_voltage_rise_lower_limit",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "secondary_dist_voltage_rise_lower_limit"
+    },
+    {
+     "name": "substation_breaker_A_limit",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "breaker_phase_A_limit"
+    },
+    {
+     "name": "substation_breaker_B_limit",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "breaker_phase_B_limit"
+    },
+    {
+     "name": "substation_breaker_C_limit",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "breaker_phase_C_limit"
+    },
+    {
+     "name": "substation_pf_lower_limit",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "substation_pf_lower_limit"
+    },
+    {
+     "name": "inverter_v_chng_per_interval_upper_bound",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "inverter_v_chng_per_interval_upper_bound"
+    },
+    {
+     "name": "inverter_v_chng_per_interval_lower_bound",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "inverter_v_chng_per_interval_lower_bound"
+    },
+    {
+     "name": "inverter_v_chng_interval",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "inverter_v_chng_interval"
+    },
+    {
+     "name": "violation_flag",
+     "type": "set",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "VIOLATION0": 0,
+      "VIOLATION1": 1,
+      "VIOLATION2": 2,
+      "VIOLATION3": 4,
+      "VIOLATION4": 8,
+      "VIOLATION5": 16,
+      "VIOLATION6": 32,
+      "VIOLATION7": 64,
+      "VIOLATION8": 128,
+      "ALLVIOLATIONS": 255
+     },
+     "default": null,
+     "description": "bit set for determining which violations to check"
+    }
+   ]
+  },
+  "metrics_collector": {
+   "passconfig": [
+    "POSTTOPDOWN"
+   ],
+   "trl": 0,
+   "properties": [
+    {
+     "name": "interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "Interval at which the metrics_collector output is stored in JSON format"
+    }
+   ]
+  },
+  "metrics_collector_writer": {
+   "passconfig": [
+    "POSTTOPDOWN"
+   ],
+   "trl": 0,
+   "properties": [
+    {
+     "name": "filename",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "the JSON formatted output file name"
+    },
+    {
+     "name": "interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "Interval at which the metrics_collector_writer output is stored in JSON format"
+    }
+   ]
+  },
+  "multiplayer": {
+   "passconfig": [
+    "BOTTOMUP",
+    "AUTOLOCK",
+    "OBSERVER"
+   ],
+   "trl": 9,
+   "properties": [
+    {
+     "name": "status",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "INIT": 0,
+      "OK": 1,
+      "DONE": 2,
+      "ERROR": 3
+     },
+     "default": "INIT",
+     "description": "status of multiuplayer"
+    },
+    {
+     "name": "indexname",
+     "type": "char32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": "timestamp",
+     "description": "name of index column"
+    },
+    {
+     "name": "on_error",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "IGNORE": 0,
+      "WARN": 1,
+      "STOP": 2
+     },
+     "default": "WARN",
+     "description": "error handling (IGNORE, WARN, STOP)"
+    },
+    {
+     "name": "file",
+     "type": "method",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "data source"
+    },
+    {
+     "name": "property",
+     "type": "method",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "target property or object:property"
+    }
+   ]
+  }
+ }
+}

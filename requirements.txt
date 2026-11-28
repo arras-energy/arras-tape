@@ -1,0 +1,4 @@
+# The Arras Energy GridLAB-D engine (the tape module uses its model, classes,
+# modules, runner, find expressions, and core value and time helpers); the
+# standard library otherwise
+arras @ git+https://github.com/arras-energy/arras

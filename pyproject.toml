@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+dependencies = {file=["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tape*"]
+
+[project]
+name = "arras-tape"
+version = "0.0.0"
+description = "Arras Energy GridLAB-D tape module"
+authors = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+maintainers = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+readme = "README.md"
+requires-python = "== 3.12.*"
+keywords = ["github","python","arras","gridlabd","tape","player","recorder"]
+license = "MIT"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    ]
+dynamic=["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/arras-energy/arras-tape"
+Documentation = "https://arras-energy.github.io/arras-tape"
+Repository = "https://github.com/arras-energy/arras-tape.git"
+Issues = "https://github.com/arras-energy/arras-tape/issues"
+
+# the gridlabd tape module (see arras.model.MODULE_ENTRY_POINTS)
+[project.entry-points."arras.modules"]
+tape = "tape:load"
+
+[tool.pytest.ini_options]
+testpaths = ["src/tape/_test"]
+
+# Test coverage (CI runs `pytest --cov`; needs pytest-cov)
+[tool.coverage.run]
+source_pkgs = ["tape"]
+omit = ["*/tape/_test/*", "*/tape/_validate/*"]
+branch = true
+relative_files = true
+
+[tool.coverage.paths]
+# CI installs non-editable: report site-packages files as the source tree
+source = ["src/tape/","*/site-packages/tape/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+precision = 1
