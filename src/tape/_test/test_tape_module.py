@@ -148,7 +148,7 @@ def test_keep_clean(helpers):
     m = helpers.model('class test { double x; }\nobject test { x 1; object recorder { name r; property x; file "out.csv"; interval 3600; }; }', stop="2020-01-01 03:00:00")
     m.globals.set("tape::csv_keep_clean", "1")
     seen = []
-    Runner(model=m, progress=lambda timestamp: seen.append(len(helpers.lines("out.csv"))))
+    Runner(model=m, progress=helpers.steps(lambda timestamp: seen.append(len(helpers.lines("out.csv")))))
     assert seen[:3] == [0, 2, 3]
 
 def test_hexfloat():

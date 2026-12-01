@@ -13,7 +13,7 @@ def play(helpers, text:str, glm:str, stop:str="2020-01-01 03:00:00", **kwargs) -
     helpers.write("in.player", text)
     m = helpers.model(LOAD + f'object load {{ name "L"; object player {{ name "p"; file "in.player"; {glm} }}; }}', stop=stop, **kwargs)
     values = []
-    runner = Runner(model=m, progress=lambda timestamp: values.append((timestamp, m.get_property("L", "power"))))
+    runner = Runner(model=m, progress=helpers.steps(lambda timestamp: values.append((timestamp, m.get_property("L", "power")))))
     return runner, values
 
 def test_absolute_and_relative(helpers):
@@ -111,7 +111,7 @@ def test_shaper_direct(helpers):
     m = helpers.model('class load { double power; }\nobject load { name "L"; }\nobject shaper { file "shape.txt"; group "class=load"; property "power"; magnitude 3; }',
         start="2020-01-01 10:00:00", stop="2020-01-01 13:00:00")
     values = []
-    runner = Runner(model=m, progress=lambda timestamp: values.append(round(float(m.get_property("L", "power")), 4)))
+    runner = Runner(model=m, progress=helpers.steps(lambda timestamp: values.append(round(float(m.get_property("L", "power")), 4))))
     assert runner.returncode == exitcodes.SUCCESS, runner.stderr
     assert values[:4] == [1.0039, 1.0039, 2.0, 2.0]
 
@@ -121,7 +121,7 @@ def test_shaper_events(helpers):
     m = helpers.model('class load { double power; }\nobject load:..3 { }\nobject shaper { file "shape.txt"; group "class=load"; property "power"; magnitude 1; events 100; }',
         stop="2020-01-02 00:00:00")
     seen = set()
-    runner = Runner(model=m, progress=lambda timestamp: seen.update(m.get_property(x, "power") for x in m.objects if x.startswith("load")))
+    runner = Runner(model=m, progress=helpers.steps(lambda timestamp: seen.update(m.get_property(x, "power") for x in m.objects if x.startswith("load"))))
     assert runner.returncode == exitcodes.SUCCESS, runner.stderr
     assert {"1.0", "0"} <= seen
 
