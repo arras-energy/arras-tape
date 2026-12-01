@@ -1,0 +1,1288 @@
+{
+  "module": "tape",
+  "generator": ".github/datamodel.py",
+  "globals": {
+    "tape::gnuplot_path": {
+      "type": "char1024",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "/usr/bin/gnuplot",
+      "description": null
+    },
+    "tape::flush_interval": {
+      "type": "int32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "0",
+      "description": null
+    },
+    "tape::csv_data_only": {
+      "type": "int32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "0",
+      "description": null
+    },
+    "tape::csv_header_type": {
+      "type": "enumeration",
+      "unit": null,
+      "keywords": {
+        "NAME": 2,
+        "NONE": 1,
+        "FULL": 0
+      },
+      "access": "PUBLIC",
+      "default": "FULL",
+      "description": null
+    },
+    "tape::csv_keep_clean": {
+      "type": "int32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "0",
+      "description": null
+    },
+    "tape::delta_mode_needed": {
+      "type": "timestamp",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "NEVER",
+      "description": null
+    }
+  },
+  "classes": {
+    "player": {
+      "parent": null,
+      "python": "tape.player.Player",
+      "summary": "Players (class `player`)",
+      "passconfig": [
+        "PRETOPDOWN"
+      ],
+      "trl": 9,
+      "events": {
+        "presync": "python:tape.presync"
+      },
+      "properties": {
+        "property": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": "(undefined)",
+          "description": "property to play values into"
+        },
+        "file": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": "",
+          "description": "file from which to read values"
+        },
+        "filetype": {
+          "type": "char8",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "txt",
+          "description": null
+        },
+        "mode": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "file",
+          "description": null
+        },
+        "loop": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "number of time to loop the player"
+        }
+      }
+    },
+    "shaper": {
+      "parent": null,
+      "python": "tape.shaper.Shaper",
+      "summary": "Shapers (class `shaper`)",
+      "passconfig": [
+        "PRETOPDOWN"
+      ],
+      "trl": 8,
+      "events": {
+        "presync": "python:tape.presync"
+      },
+      "properties": {
+        "file": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "filetype": {
+          "type": "char8",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "txt",
+          "description": null
+        },
+        "mode": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "file",
+          "description": null
+        },
+        "group": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "property": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "magnitude": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1.0",
+          "description": null
+        },
+        "events": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        }
+      }
+    },
+    "recorder": {
+      "parent": null,
+      "python": "tape.recorder.Recorder",
+      "summary": "Recorders (class `recorder`)",
+      "passconfig": [
+        "POSTTOPDOWN",
+        "OBSERVER"
+      ],
+      "trl": 9,
+      "events": {
+        "postsync": "python:tape.postsync",
+        "finalize": "python:tape.finalize"
+      },
+      "properties": {
+        "trigger": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "condition to trigger recorder"
+        },
+        "file": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": "",
+          "description": "file in which to record data"
+        },
+        "filetype": {
+          "type": "char8",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "txt",
+          "description": "file type to use when storing data"
+        },
+        "mode": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "file",
+          "description": "recorder operating mode"
+        },
+        "multifile": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "limit": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "limit on number of rows to record (0=none)"
+        },
+        "plotcommands": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "xdata": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "columns": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "flush": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1",
+          "description": "row flush mode (-1=when full, 0=every row, >0=interval in seconds)"
+        },
+        "format": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1 s",
+          "description": "sampling interval"
+        },
+        "strftime_format": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "date/time format"
+        },
+        "property": {
+          "type": "method",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": null,
+          "description": "list of properties to sample"
+        },
+        "output": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "SVG": 6,
+            "PNG": 5,
+            "PDF": 4,
+            "JPG": 3,
+            "GIF": 2,
+            "EPS": 1,
+            "SCREEN": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "header_units": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "NONE": 2,
+            "ALL": 1,
+            "DEFAULT": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "DEFAULT",
+          "description": "header option for output of units"
+        },
+        "line_units": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "NONE": 2,
+            "ALL": 1,
+            "DEFAULT": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "DEFAULT",
+          "description": "inline option for output of units"
+        }
+      }
+    },
+    "multi_recorder": {
+      "parent": null,
+      "python": "tape.multi_recorder.MultiRecorder",
+      "summary": "Multi-recorders (class `multi_recorder`)",
+      "passconfig": [
+        "POSTTOPDOWN",
+        "OBSERVER"
+      ],
+      "trl": 8,
+      "events": {
+        "postsync": "python:tape.postsync",
+        "finalize": "python:tape.finalize"
+      },
+      "properties": {
+        "interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1 s",
+          "description": "sampling interval"
+        },
+        "property": {
+          "type": "method",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": null,
+          "description": "list of properties to sample"
+        },
+        "trigger": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "condition to trigger recorder"
+        },
+        "file": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": "",
+          "description": "file in which to record data"
+        },
+        "filetype": {
+          "type": "char8",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "txt",
+          "description": "file type to use when storing data"
+        },
+        "mode": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "file",
+          "description": "recorder operating mode"
+        },
+        "multifile": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "limit": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "limit on number of rows to record (0=none)"
+        },
+        "plotcommands": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "xdata": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "columns": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "format": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "output": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "SVG": 6,
+            "PNG": 5,
+            "PDF": 4,
+            "JPG": 3,
+            "GIF": 2,
+            "EPS": 1,
+            "SCREEN": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "header_units": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "NONE": 2,
+            "ALL": 1,
+            "DEFAULT": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "line_units": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "NONE": 2,
+            "ALL": 1,
+            "DEFAULT": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        }
+      }
+    },
+    "collector": {
+      "parent": null,
+      "python": "tape.collector.Collector",
+      "summary": "Collectors (class `collector`)",
+      "passconfig": [
+        "POSTTOPDOWN",
+        "OBSERVER"
+      ],
+      "trl": 9,
+      "events": {
+        "postsync": "python:tape.postsync",
+        "finalize": "python:tape.finalize"
+      },
+      "properties": {
+        "trigger": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "file": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "limit": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "group": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "flush": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1 s",
+          "description": null
+        },
+        "property": {
+          "type": "method",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": null
+        }
+      }
+    },
+    "histogram": {
+      "parent": null,
+      "python": "tape.histogram.Histogram",
+      "summary": "Histograms (class `histogram`)",
+      "passconfig": [
+        "PRETOPDOWN"
+      ],
+      "trl": 7,
+      "events": {
+        "init": "python:tape.init",
+        "presync": "python:tape.presync",
+        "finalize": "python:tape.finalize"
+      },
+      "properties": {
+        "filename": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "the name of the file to write"
+        },
+        "filetype": {
+          "type": "char8",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "the format to output a histogram in"
+        },
+        "mode": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "file",
+          "description": "the mode of file output"
+        },
+        "group": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "the GridLAB-D group expression to use for this histogram"
+        },
+        "bins": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "the specific bin values to use"
+        },
+        "property": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "the property to sample"
+        },
+        "min": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "the minimum value of the auto-sized bins to use"
+        },
+        "max": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1",
+          "description": "the maximum value of the auto-sized bins to use"
+        },
+        "samplerate": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1 s",
+          "description": "the rate at which samples are read"
+        },
+        "countrate": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1 s",
+          "description": "the reate at which bins are counted and written"
+        },
+        "bin_count": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1",
+          "description": "the number of auto-sized bins to use"
+        },
+        "limit": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "the number of samples to write"
+        }
+      }
+    },
+    "group_recorder": {
+      "parent": null,
+      "python": "tape.group_recorder.GroupRecorder",
+      "summary": "Group recorders (class `group_recorder`)",
+      "passconfig": [
+        "POSTTOPDOWN"
+      ],
+      "trl": 0,
+      "events": {
+        "init": "python:tape.init",
+        "postsync": "python:tape.postsync",
+        "commit": "python:tape.commit",
+        "finalize": "python:tape.finalize"
+      },
+      "properties": {
+        "file": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "output file name"
+        },
+        "group": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "group definition string"
+        },
+        "interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "recordering interval (0 'every iteration', -1 'on change')"
+        },
+        "flush_interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "file flush interval (0 never, negative on samples)"
+        },
+        "strict": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "FALSE",
+          "description": "causes the group_recorder to stop the simulation should there be a problem opening or writing with the group_recorder"
+        },
+        "print_units": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "FALSE",
+          "description": "flag to append units to each written value, if applicable"
+        },
+        "property": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "property to record"
+        },
+        "limit": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "the maximum number of lines to write to the file"
+        },
+        "format": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "FALSE",
+          "description": "determines whether output timestamp is formatted to be formatted as human-readable (default) or epoch"
+        },
+        "complex_part": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "ANG_RAD": 5,
+            "ANG_DEG": 4,
+            "MAG": 3,
+            "IMAG": 2,
+            "REAL": 1,
+            "NONE": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "the complex part to record if complex properties are gathered"
+        }
+      }
+    },
+    "violation_recorder": {
+      "parent": null,
+      "python": "tape.violation_recorder.ViolationRecorder",
+      "summary": "Violation recorders (class `violation_recorder`)",
+      "passconfig": [
+        "POSTTOPDOWN"
+      ],
+      "trl": 0,
+      "events": {
+        "init": "python:tape.init",
+        "postsync": "python:tape.postsync",
+        "commit": "python:tape.commit",
+        "finalize": "python:tape.finalize"
+      },
+      "properties": {
+        "file": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "output file name"
+        },
+        "summary": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "summary output file name"
+        },
+        "virtual_substation": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "name of the substation node to monitor for reverse flow violation"
+        },
+        "interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "recording interval (0 'every iteration', -1 'on change')"
+        },
+        "flush_interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "file flush interval (0 never, negative on samples)"
+        },
+        "strict": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "FALSE",
+          "description": "causes the violation_recorder to stop the simulation should there be a problem opening or writing with the violation_recorder"
+        },
+        "echo": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "FALSE",
+          "description": "causes the violation_recorder to echo messages to the screen"
+        },
+        "limit": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "the maximum number of lines to write to the file"
+        },
+        "violation_delay": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "the number of seconds to skip before recording violations"
+        },
+        "xfrmr_thermal_limit_upper": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "xfrmr_thermal_limit_upper"
+        },
+        "xfrmr_thermal_limit_lower": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "xfrmr_thermal_limit_lower"
+        },
+        "line_thermal_limit_upper": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "line_thermal_limit_upper"
+        },
+        "line_thermal_limit_lower": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "line_thermal_limit_lower"
+        },
+        "node_instantaneous_voltage_limit_upper": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "node_instantaneous_voltage_limit_upper"
+        },
+        "node_instantaneous_voltage_limit_lower": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "node_instantaneous_voltage_limit_lower"
+        },
+        "node_continuous_voltage_limit_upper": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "node_continuous_voltage_limit_upper"
+        },
+        "node_continuous_voltage_limit_lower": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "node_continuous_voltage_limit_lower"
+        },
+        "node_continuous_voltage_interval": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "node_continuous_voltage_interval"
+        },
+        "secondary_dist_voltage_rise_upper_limit": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "secondary_dist_voltage_rise_upper_limit"
+        },
+        "secondary_dist_voltage_rise_lower_limit": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "secondary_dist_voltage_rise_lower_limit"
+        },
+        "substation_breaker_A_limit": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "breaker_phase_A_limit"
+        },
+        "substation_breaker_B_limit": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "breaker_phase_B_limit"
+        },
+        "substation_breaker_C_limit": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "breaker_phase_C_limit"
+        },
+        "substation_pf_lower_limit": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "substation_pf_lower_limit"
+        },
+        "inverter_v_chng_per_interval_upper_bound": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "inverter_v_chng_per_interval_upper_bound"
+        },
+        "inverter_v_chng_per_interval_lower_bound": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "inverter_v_chng_per_interval_lower_bound"
+        },
+        "inverter_v_chng_interval": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "inverter_v_chng_interval"
+        },
+        "violation_flag": {
+          "type": "set",
+          "unit": null,
+          "keywords": {
+            "ALLVIOLATIONS": 255,
+            "VIOLATION8": 128,
+            "VIOLATION7": 64,
+            "VIOLATION6": 32,
+            "VIOLATION5": 16,
+            "VIOLATION4": 8,
+            "VIOLATION3": 4,
+            "VIOLATION2": 2,
+            "VIOLATION1": 1,
+            "VIOLATION0": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "bit set for determining which violations to check"
+        }
+      }
+    },
+    "metrics_collector": {
+      "parent": null,
+      "python": "tape.metrics_collector.MetricsCollector",
+      "summary": "Metrics collectors (class `metrics_collector`)",
+      "passconfig": [
+        "POSTTOPDOWN"
+      ],
+      "trl": 0,
+      "events": {
+        "init": "python:tape.init",
+        "postsync": "python:tape.postsync",
+        "commit": "python:tape.commit"
+      },
+      "properties": {
+        "interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1 s",
+          "description": "Interval at which the metrics_collector output is stored in JSON format"
+        }
+      }
+    },
+    "metrics_collector_writer": {
+      "parent": null,
+      "python": "tape.metrics_collector_writer.MetricsCollectorWriter",
+      "summary": "Metrics collector writers (class `metrics_collector_writer`)",
+      "passconfig": [
+        "POSTTOPDOWN"
+      ],
+      "trl": 0,
+      "events": {
+        "init": "python:tape.init",
+        "postsync": "python:tape.postsync",
+        "commit": "python:tape.commit"
+      },
+      "properties": {
+        "filename": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "the JSON formatted output file name"
+        },
+        "interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": "Interval at which the metrics_collector_writer output is stored in JSON format"
+        }
+      }
+    },
+    "multiplayer": {
+      "parent": null,
+      "python": "tape.multiplayer.Multiplayer",
+      "summary": "Multiplayers (class `multiplayer`)",
+      "passconfig": [
+        "BOTTOMUP",
+        "AUTOLOCK",
+        "OBSERVER"
+      ],
+      "trl": 9,
+      "events": {
+        "init": "python:tape.init",
+        "precommit": "python:tape.precommit",
+        "sync": "python:tape.sync"
+      },
+      "properties": {
+        "status": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "ERROR": 3,
+            "DONE": 2,
+            "OK": 1,
+            "INIT": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "INIT",
+          "description": "status of multiuplayer"
+        },
+        "indexname": {
+          "type": "char32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "timestamp",
+          "description": "name of index column"
+        },
+        "on_error": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "STOP": 2,
+            "WARN": 1,
+            "IGNORE": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "WARN",
+          "description": "error handling (IGNORE, WARN, STOP)"
+        },
+        "file": {
+          "type": "method",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": "data source"
+        },
+        "property": {
+          "type": "method",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": "target property or object:property"
+        }
+      }
+    }
+  }
+}
