@@ -21,7 +21,9 @@ tests use no network and no credentials, and finish in about 12 seconds
 the `data` folder when collecting tests, and provides helpers (the
 `helpers` fixture): `model()` and `run()` (GLM text after a clock and
 `module tape { csv_header_type NAME; }`), `copy_data()` (the test data into
-the working folder), `lines()`, and `write()`.
+the working folder), `lines()`, `write()`, and `steps()` (a `Runner`
+progress callback that skips the `init` call, so that the values a test
+records start at the first time step).
 
 `tape_test_random.py` holds the event handler that stands in for the
 `randomvar` refreshes of the ported autotests (see `data/README.md`).

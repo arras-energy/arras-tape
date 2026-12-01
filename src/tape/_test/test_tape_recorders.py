@@ -269,5 +269,5 @@ def test_group_recorder_flush_interval(helpers):
     """A positive `flush_interval` flushes the file"""
     m = helpers.model(TICK + LOAD + 'object load { }\nobject group_recorder { group "class=load"; property "power"; file "g.csv"; interval 600; flush_interval 1200; }', stop="2020-01-01 01:00:00")
     seen = []
-    Runner(model=m, progress=lambda timestamp: seen.append(len(helpers.lines("g.csv"))))
+    Runner(model=m, progress=helpers.steps(lambda timestamp: seen.append(len(helpers.lines("g.csv")))))
     assert seen[:3] == [2, 2, 4]

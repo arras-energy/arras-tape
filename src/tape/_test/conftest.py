@@ -2,6 +2,7 @@
 
 import os
 import shutil
+from collections.abc import Callable
 
 import pytest
 
@@ -58,6 +59,16 @@ def write(file:str, text:str) -> str:
         fh.write(text)
     return file
 
+def steps(record:Callable[[int],None]) -> Callable[...,None]:
+    """A `Runner` progress callback that calls `record(timestamp)` after
+    each committed time step and when the run ends, but not when
+    initialization finishes (the `init` call, `arras` decision 2.10), so
+    that the values recorded start at the first time step"""
+    def progress(timestamp:int|None, stage:str="step") -> None:
+        if stage != "init":
+            record(timestamp)
+    return progress
+
 class Helpers: # pylint: disable=too-few-public-methods
     """The helpers of this module, for tests (as the `helpers` fixture)"""
     DATA = DATA
@@ -66,6 +77,7 @@ class Helpers: # pylint: disable=too-few-public-methods
     run = staticmethod(run)
     lines = staticmethod(lines)
     write = staticmethod(write)
+    steps = staticmethod(steps)
 
 @pytest.fixture(name="helpers")
 def fixture_helpers():
